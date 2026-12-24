@@ -179,21 +179,36 @@ const loginService = async (payload: {
       }
     }
 
-    if (user?.status === "BLOCKED") {
+    if (!user) {
+      throw new ApiError(
+        httpStatus.INTERNAL_SERVER_ERROR,
+        "Unable to sign in with this email address",
+      );
+    }
+
+    if (user.status === "BLOCKED") {
       throw new ApiError(
         httpStatus.FORBIDDEN,
         "Your account has been suspended. Please contact support.",
       );
     }
 
-    if (user?.passwordHash) {
+    if (user.passwordHash) {
       return {
         nextStep: "PASSWORD" as const,
-        message: "Enter your password or request an email verification code",
+        message: "Enter your password to sign in",
       };
     }
 
-    return sendLoginOtpToEmail(email);
+    // New or passwordless email account -> sign in immediately without OTP
+    const accessToken = generateAccessToken(user.id, user.email, user.role);
+    const refreshToken = generateRefreshToken(user.id, user.email, user.role);
+
+    return {
+      user: sanitizeUser(user),
+      accessToken,
+      refreshToken,
+    };
   }
 
   // =========================================================
