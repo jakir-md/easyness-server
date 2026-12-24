@@ -15,6 +15,23 @@ import { UploadRoutes } from "../modules/upload/upload.routes";
 
 export const router = express.Router();
 
+router.get("/", (_req, res) => {
+  res.json({
+    success: true,
+    message: "Easyness API v1 is running",
+    version: "1.0.0",
+    endpoints: [
+      "/api/v1/products",
+      "/api/v1/shops",
+      "/api/v1/categories",
+      "/api/v1/banners",
+      "/api/v1/auth",
+      "/api/v1/cart",
+      "/api/v1/order",
+    ],
+  });
+});
+
 const routes = [
   { path: "/auth", route: AuthRoutes },
   { path: "/manage-users", route: UserManagementRoutes },
