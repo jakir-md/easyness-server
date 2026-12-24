@@ -1,5 +1,13 @@
 # Easyness — Curated Wearables & Small Business Store (Backend API)
 
+> [!IMPORTANT]
+> ## Self-Hosted on a Hostinger VPS (Not Vercel / Render / Managed PaaS)
+> **This entire full-stack application (Express 5 + Prisma 7 API & Next.js 16 Frontend) is manually deployed and managed on a dedicated Hostinger Linux VPS — NOT on Render, Railway, Vercel, or any managed PaaS.**
+>
+> - **Live API Endpoint:** [https://easyness.uplvlai.com/api/v1](https://easyness.uplvlai.com/api/v1)
+> - **Live Storefront:** [https://easyness.uplvlai.com](https://easyness.uplvlai.com)
+> - **Infrastructure Stack:** Hostinger Ubuntu VPS · **Nginx** Reverse Proxy (same-origin HTTPS routing for `/` and `/api/v1/`) · **PM2** Process Manager (`ecosystem.config.js`) · **Certbot / Let's Encrypt** SSL · **GitHub Actions** SSH CI/CD auto-deployment on push to `main`
+
 **Topic:** Small business store (`Customer`, `Seller`, `Admin`) — Dedicated seller storefronts, shopping cart, dual checkout (**SSLCommerz Sandbox** + **Cash on Delivery**), and live order tracking.
 
 ---
