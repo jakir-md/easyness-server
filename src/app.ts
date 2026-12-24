@@ -6,6 +6,7 @@ import { router } from "./app/routes";
 import { EnvVars } from "./config/env";
 
 const app = express();
+app.set("trust proxy", 1);
 
 const allowedOrigins = EnvVars.ALLOWED_ORIGINS.split(",")
   .map((o) => o.trim())

@@ -93,31 +93,24 @@ export const EnvVars: EnvConfig = {
   ),
   SSL_ORDER_SUCCESS_BACKEND_URL: getEnv(
     "SSL_ORDER_SUCCESS_BACKEND_URL",
-    "http://localhost:5000/api/v1/order-payment/ssl/success",
   ),
   SSL_ORDER_FAIL_BACKEND_URL: getEnv(
     "SSL_ORDER_FAIL_BACKEND_URL",
-    "http://localhost:5000/api/v1/order-payment/ssl/fail",
   ),
   SSL_ORDER_CANCEL_BACKEND_URL: getEnv(
     "SSL_ORDER_CANCEL_BACKEND_URL",
-    "http://localhost:5000/api/v1/order-payment/ssl/cancel",
   ),
   SSL_IPN_URL: getEnv(
     "SSL_IPN_URL",
-    "http://localhost:5000/api/v1/order-payment/ssl/ipn",
   ),
   SSL_ORDER_SUCCESS_FRONTEND_URL: getEnv(
     "SSL_ORDER_SUCCESS_FRONTEND_URL",
-    "http://localhost:3000/payment/success",
   ),
   SSL_ORDER_FAIL_FRONTEND_URL: getEnv(
     "SSL_ORDER_FAIL_FRONTEND_URL",
-    "http://localhost:3000/payment/fail",
   ),
   SSL_ORDER_CANCEL_FRONTEND_URL: getEnv(
     "SSL_ORDER_CANCEL_FRONTEND_URL",
-    "http://localhost:3000/payment/cancel",
   ),
 
   S3_BUCKET_NAME: getEnv("S3_BUCKET_NAME"),
